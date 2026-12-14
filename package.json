@@ -1,0 +1,17 @@
+{
+  "name": "cafeteria-laplace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sitio y servidor de pedidos de Cafetería Laplace",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

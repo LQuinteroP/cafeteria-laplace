@@ -1,0 +1,46 @@
+CAFETERÍA LAPLACE · sitio web y servidor de pedidos
+====================================================
+
+Requisito: Node.js 22.13 o más nuevo (https://nodejs.org). No hay que instalar
+paquetes: el servidor no usa dependencias (la base de datos es node:sqlite).
+
+CÓMO ABRIRLO
+1. Descomprime el .zip y abre una terminal dentro de la carpeta "cafeteria-laplace".
+2. Arranca el servidor con la clave del panel que quieran usar:
+
+   Mac / Linux:
+     ADMIN_TOKEN=tu-clave npm start
+
+   Windows (PowerShell):
+     $env:ADMIN_TOKEN="tu-clave"; npm start
+
+   Windows (CMD):
+     set ADMIN_TOKEN=tu-clave && npm start
+
+   (Si no pones ADMIN_TOKEN, el servidor inventa una clave temporal y la
+   muestra en la terminal.)
+
+3. Abre en el navegador:
+     Sitio:            http://localhost:3000
+     Panel del personal: http://localhost:3000/panel.html  (pide la clave)
+
+Para cambiar el puerto: PORT=4000 npm start
+
+ARCHIVOS
+  index.html, styles.css, app.js   Página principal (menú, carrito, pedidos)
+  lapi.js                          Lapi, el asistente/chatbot
+  catalogo.js                      Productos, precios y combos (lo usan página y servidor)
+  panel.html, panel.js             Panel del personal (pedidos, mensajes, disponibilidad)
+  server.js                        Servidor Node + base de datos
+  imagenes/                        Fotos, logo y video
+
+La base de datos "laplace.db" se crea sola la primera vez que arranca el servidor.
+
+PUBLICADO EN NETLIFY
+En Netlify no corre server.js: la misma API vive en netlify/functions/api.mjs
+y guarda pedidos, mensajes y suscripciones en Netlify Blobs (no en SQLite).
+  netlify.toml        Configuración (compila con scripts/build.mjs y publica dist/)
+  scripts/build.mjs   Copia solo los archivos públicos a dist/
+La clave del panel es la variable de entorno ADMIN_TOKEN del sitio en Netlify
+(Site configuration > Environment variables).
+Para probarlo igual que en Netlify:  npm i -g netlify-cli  y luego  netlify dev

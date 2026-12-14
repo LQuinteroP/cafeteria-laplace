@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17112a">
+<title>Cafetería Laplace · Café a tu ritmo</title>
+<meta name="description" content="Arma tu pedido en segundos desde tu celular y recógelo sin fila en Cafetería Laplace, Granjas México, CDMX. Menú, recorrido virtual 360° y chat con Lapi.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Norican&display=swap">
+<link rel="stylesheet" href="styles.css?v=20">
+<link rel="icon" href="imagenes/logo/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="imagenes/logo/apple-touch-icon.png">
+<link rel="preload" as="image" href="imagenes/hero/taza-poster.jpg">
+<meta property="og:title" content="Cafetería Laplace · Café a tu ritmo">
+<meta property="og:description" content="Pide en línea y recoge sin fila.">
+<meta property="og:image" content="imagenes/logo/laplace-og.jpg">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lapiGrad" x1="5.45" y1="3.64" x2="34.55" y2="38.18" gradientUnits="userSpaceOnUse"><stop stop-color="#C4EBE7"/><stop offset="1" stop-color="#8FCFC9"/></linearGradient>
+  </defs>
+  <symbol id="i-bolsa" viewBox="0 0 20 20"><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7M5 7h10l-.8 9.2a1.5 1.5 0 0 1-1.5 1.3H7.3a1.5 1.5 0 0 1-1.5-1.3L5 7Z"/></symbol>
+  <symbol id="i-sonido" viewBox="0 0 20 20"><path d="M13 7.5a3.5 3.5 0 0 1 0 5M15.2 5.3a6.6 6.6 0 0 1 0 9.4M3.5 7.5h2.8L10 4.5v11l-3.7-3H3.5v-5Z"/></symbol>
+  <symbol id="i-silencio" viewBox="0 0 20 20"><path d="M13 8l4 4M17 8l-4 4M3.5 7.5h2.8L10 4.5v11l-3.7-3H3.5v-5Z"/></symbol>
+  <symbol id="i-subtitulos" viewBox="0 0 20 20"><path d="M8.5 8.6a1.9 1.9 0 1 0 0 2.8M14 8.6a1.9 1.9 0 1 0 0 2.8M5.25 4.75h9.5a2.5 2.5 0 0 1 2.5 2.5v5.5a2.5 2.5 0 0 1-2.5 2.5h-9.5a2.5 2.5 0 0 1-2.5-2.5v-5.5a2.5 2.5 0 0 1 2.5-2.5Z"/></symbol>
+  <symbol id="i-izq" viewBox="0 0 20 20"><path d="M12 5l-5 5 5 5"/></symbol>
+  <symbol id="i-der" viewBox="0 0 20 20"><path d="M8 5l5 5-5 5"/></symbol>
+  <symbol id="i-abajo" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></symbol>
+  <symbol id="i-pantalla" viewBox="0 0 20 20"><path d="M3.5 7.5v-4h4M16.5 7.5v-4h-4M3.5 12.5v4h4M16.5 12.5v4h-4"/></symbol>
+  <symbol id="i-a11y" viewBox="0 0 20 20"><path d="M5.6 8.3l4.4.9 4.4-.9M10 9.2V12l-2 3.4M10 12l2 3.4"/><circle cx="10" cy="10" r="8.25"/><circle cx="10" cy="5.9" r="1.1"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></symbol>
+  <symbol id="i-detener" viewBox="0 0 20 20"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 20 20"><path d="M6.7 4.6v10.8L15.4 10 6.7 4.6Z"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 20 20"><path d="M7.5 5v10M12.5 5v10"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></symbol>
+  <symbol id="i-diag" viewBox="0 0 20 20"><path d="M6 14l8-8M7.5 6H14v6.5"/></symbol>
+  <symbol id="i-arriba" viewBox="0 0 20 20"><path d="M10 16V4M5 9l5-5 5 5"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11"/></symbol>
+  <symbol id="i-menos" viewBox="0 0 20 20"><path d="M4.5 10h11"/></symbol>
+  <symbol id="i-buscar" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2l3.3 3.3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M5 10.5l3.2 3L15 6.5"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3"/><path d="M10 2.5v1.6M10 15.9v1.6M2.5 10h1.6M15.9 10h1.6M4.7 4.7l1.1 1.1M14.2 14.2l1.1 1.1M4.7 15.3l1.1-1.1M14.2 5.8l1.1-1.1"/></symbol>
+  <symbol id="i-tarde" viewBox="0 0 20 20"><path d="M2.5 14.5h15M5.5 14.5a4.5 4.5 0 0 1 9 0M10 5v2.2M4.3 8.3l1.4 1.4M15.7 8.3l-1.4 1.4M7.5 17h5"/></symbol>
+  <symbol id="i-luna" viewBox="0 0 20 20"><path d="M16 12.4A6.5 6.5 0 0 1 7.6 4a6.5 6.5 0 1 0 8.4 8.4Z"/></symbol>
+  <symbol id="i-girar" viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3.5V7h-3.5"/></symbol>
+  <symbol id="i-caminar" viewBox="0 0 20 20"><circle cx="11" cy="3.8" r="1.3"/><path d="M9.5 17l1.6-4.2-2-2.3.8-3.6M6.3 10l1.4-2.8 2.9-.5 1.8 2.6 2.1.9M11.1 12.8l1.9 4.2"/></symbol>
+  <symbol id="i-parking" viewBox="0 0 20 20"><rect x="3.5" y="3.5" width="13" height="13" rx="3"/><path d="M8.2 14V6.5h2.6a2.2 2.2 0 0 1 0 4.4H8.2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 20 20"><path d="M10 17.5s-5.5-4.7-5.5-9.2a5.5 5.5 0 0 1 11 0c0 4.5-5.5 9.2-5.5 9.2Z"/><circle cx="10" cy="8.3" r="2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 20 20"><path d="M10 3.5a6.5 6.5 0 0 0-5.7 9.6l-.9 3.4 3.4-.9A6.5 6.5 0 1 0 10 3.5Z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 20 20"><rect x="3.5" y="3.5" width="13" height="13" rx="4"/><circle cx="10" cy="10" r="3"/><path d="M13.9 6.1h.01"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 20 20"><path d="M11.6 17v-6.1h2.1l.3-2.4h-2.4V7c0-.7.2-1.2 1.2-1.2h1.3V3.7a17 17 0 0 0-1.9-.1c-1.9 0-3.1 1.1-3.1 3.2v1.7H7v2.4h2.1V17"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 20 20"><path d="M11.5 3.5v9a2.9 2.9 0 1 1-2.9-2.9M11.5 3.5c.4 2.1 1.9 3.6 4 3.8"/></symbol>
+  <symbol id="i-flechas" viewBox="0 0 20 20"><path d="M3.5 10h13M6 7.5 3.5 10 6 12.5M14 7.5l2.5 2.5-2.5 2.5"/></symbol>
+  <symbol id="i-descargar" viewBox="0 0 20 20"><path d="M10 3.5v9M6 9l4 4 4-4M4 16.5h12"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.8"/><path d="M10 6.5V10l2.4 1.6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 20 20"><path d="M3.5 6.5h13M3.5 10h13M3.5 13.5h13"/></symbol>
+  <symbol id="i-copiar" viewBox="0 0 20 20"><rect x="7" y="7" width="9.5" height="9.5" rx="2"/><path d="M13 7V5.5A2 2 0 0 0 11 3.5H5.5a2 2 0 0 0-2 2V11a2 2 0 0 0 2 2H7"/></symbol>
+  <symbol id="lapi-av" viewBox="0 0 40 40" fill="none">
+    <circle cx="20" cy="20" r="20" fill="url(#lapiGrad)"/>
+    <path d="M15.64 14.73c-1.19-1.37 1.18-2.46 0-4M20.55 14.73c-1.19-1.37 1.17-2.46 0-4" stroke-width="1.8" stroke-linecap="round" stroke="#17112A"/>
+    <path d="M10.73 17.27h15.09v5.09a7.55 7.55 0 0 1-15.09 0v-5.09Z" fill="#17112A"/>
+    <path d="M25.82 19.27h1.45a3.09 3.09 0 0 1 0 6.18h-2" stroke-width="2.2" stroke-linecap="round" stroke="#17112A"/>
+    <circle cx="15.64" cy="21.45" r="1.23" fill="#C4EBE7"/><circle cx="21" cy="21.45" r="1.23" fill="#C4EBE7"/>
+    <path d="M15.82 24.64c1.45 1.27 3.73 1.27 5.09 0" stroke-width="1.4" stroke-linecap="round" stroke="#C4EBE7"/>
+    <path d="M29.27 7.64l.78 2.22 2.22.78-2.22.77-.78 2.23-.77-2.23-2.23-.77 2.23-.78.77-2.22Z" fill="#4E3C7B"/>
+  </symbol>
+</svg>
+
+<!-- Navegación flotante -->
+<header class="nav" id="nav">
+  <a class="nav-marca" href="#inicio" data-ir-inicio aria-label="Laplace Cafetería, ir al inicio">
+    <img src="imagenes/logo/laplace-insignia-128.png" alt="" width="48" height="48">
+    <span class="marca-txt"><b>Laplace</b><small>Cafetería</small></span>
+  </a>
+  <nav class="nav-enlaces" id="navEnlaces" aria-label="Principal">
+    <a href="#ranking">Lo más pedido</a>
+    <a href="#menu">Menú</a>
+    <a href="#momentos">Momentos</a>
+    <a href="#como-pedir">Cómo pedir</a>
+    <a href="#visitanos">Ubicación</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="nav-acciones">
+    <button class="btn-icono" type="button" data-a11y aria-label="Accesibilidad" data-tip="Accesibilidad" data-kbd="Alt + A"><svg class="ic"><use href="#i-a11y"/></svg></button>
+    <button class="btn-icono nav-bolsa" type="button" data-carrito aria-label="Mi pedido" data-tip="Mi pedido"><svg class="ic"><use href="#i-bolsa"/></svg><span class="contador" data-contador hidden>0</span></button>
+    <a class="btn btn-primario nav-pedir" href="#/menu" data-pedir-ahora>Pedir ahora <svg class="ic"><use href="#i-flecha"/></svg></a>
+    <button class="btn-icono nav-hamburguesa" type="button" id="navToggle" aria-expanded="false" aria-controls="navEnlaces" aria-label="Abrir menú de secciones"><svg class="ic"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+<div id="vistaInicio">
+
+  <!-- Inicio -->
+  <section class="hero" id="inicio" aria-labelledby="heroTitulo" data-nombre="Inicio">
+    <div class="brillo brillo--morado" aria-hidden="true"></div>
+    <div class="brillo brillo--menta" aria-hidden="true"></div>
+    <div class="hero-video" aria-hidden="true">
+      <div class="hero-calido"></div>
+      <video id="heroVideo" muted loop playsinline preload="metadata" poster="imagenes/hero/taza-poster.jpg">
+        <source src="imagenes/hero/taza.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="wrap wrap--angosto hero-contenido">
+      <div class="hero-fila">
+        <p class="chip-vidrio"><span class="punto punto--brilla"></span>Pide en línea y recoge sin fila</p>
+        <button class="btn-texto" type="button" data-escuchar="inicio" aria-label="Escuchar esta sección">Escuchar <svg class="ic"><use href="#i-sonido"/></svg></button>
+      </div>
+      <h1 class="hero-titulo" id="heroTitulo">Café a tu <em class="acento">ritmo.</em></h1>
+      <p class="hero-texto">Arma tu pedido en segundos desde tu celular. Recógelo sin fila o disfrútalo con calma en el local.</p>
+      <div class="fila-botones">
+        <a class="btn btn-primario btn-m" href="#menu">Ver menú <svg class="ic"><use href="#i-flecha"/></svg></a>
+        <a class="btn btn-vidrio btn-m" href="#como-pedir">Cómo pedir</a>
+      </div>
+      <ul class="hero-rasgos">
+        <li><b>Pide en línea</b><span>desde tu celular</span></li>
+        <li><b>Recoge sin fila</b><span>listo en minutos</span></li>
+        <li><b>O quédate</b><span>en el local</span></li>
+      </ul>
+    </div>
+    <button class="btn-circulo btn-vidrio hero-pausa" type="button" id="heroPausa" aria-pressed="false" aria-label="Pausar animación" data-tip="Pausar animación"><svg class="ic"><use href="#i-pausa"/></svg></button>
+  </section>
+
+  <!-- Video de bienvenida -->
+  <section class="bienvenida oscuro" id="bienvenida" aria-labelledby="bvTitulo" data-nombre="Bienvenida">
+    <div class="wrap wrap--angosto">
+      <div class="bv-cabeza">
+        <div>
+          <p class="sobre">Bienvenida</p>
+          <h2 class="t-48" id="bvTitulo">Pasa, te contamos<br>quiénes somos.</h2>
+        </div>
+        <p class="texto-2">Diez segundos para conocer al equipo, cómo preparamos tu café y por qué Laplace es el lugar para hacer una pausa.</p>
+      </div>
+      <div class="bv-marco">
+        <div class="bv-halo" aria-hidden="true"></div>
+        <div class="bv-video" id="bv" data-estado="reposo">
+          <video id="bvVideo" preload="metadata" playsinline poster="imagenes/video/bienvenida-poster.jpg">
+            <source src="imagenes/video/bienvenida.mp4" type="video/mp4">
+            <track kind="subtitles" srclang="es" label="Español" src="imagenes/video/bienvenida-es.vtt" default>
+            <track kind="subtitles" srclang="en" label="English" src="imagenes/video/bienvenida-en.vtt">
+          </video>
+          <div class="bv-velo" aria-hidden="true"></div>
+          <div class="bv-inicio">
+            <span class="bv-halo-btn"><button class="btn-play" type="button" id="bvPlay" aria-label="Reproducir bienvenida, 10 segundos, con subtítulos"><svg class="ic"><use href="#i-play"/></svg></button></span>
+            <div><b>Reproducir bienvenida</b><small>0:10 · con subtítulos</small></div>
+          </div>
+          <p class="bv-sub" id="bvSub" aria-hidden="true"></p>
+          <div class="bv-controles">
+            <input class="rango" type="range" id="bvProgreso" min="0" max="1000" step="1" value="0" aria-label="Avance del video" aria-valuetext="0:00 de 0:10">
+            <div class="bv-barra">
+              <button class="btn-icono btn-icono--sm" type="button" id="bvToggle" aria-label="Reproducir"><svg class="ic"><use href="#i-play"/></svg></button>
+              <b class="bv-nombre">Bienvenido a Laplace</b><span class="bv-sep" aria-hidden="true"></span><span class="bv-tiempo" id="bvTiempo">0:00 / 0:10</span>
+              <span class="flex"></span>
+              <button class="btn-icono btn-icono--sm bv-cc" type="button" id="bvCC" aria-label="Subtítulos: español" data-tip="Subtítulos"><svg class="ic"><use href="#i-subtitulos"/></svg><span id="bvCCTxt">ES</span></button>
+              <button class="btn-icono btn-icono--sm" type="button" id="bvSonido" aria-label="Silenciar" data-tip="Sonido"><svg class="ic"><use href="#i-sonido"/></svg></button>
+              <button class="btn-icono btn-icono--sm" type="button" id="bvPantalla" aria-label="Pantalla completa" data-tip="Pantalla completa"><svg class="ic"><use href="#i-pantalla"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bv-pie">
+        <p>Video de 10 s · subtítulos en español e inglés</p>
+        <button class="btn-texto" type="button" id="bvTransBtn" aria-expanded="false" aria-controls="bvTrans"><span>Leer transcripción</span> <svg class="ic"><use href="#i-flecha"/></svg></button>
+      </div>
+      <div class="bv-trans" id="bvTrans" hidden>
+        <div class="bv-trans-cab">
+          <div><p class="sobre">Transcripción</p><h3>Bienvenido a Laplace · 0:10</h3></div>
+          <p class="texto-2">Sigue el video: la línea activa se resalta</p>
+        </div>
+        <ol class="bv-lineas" id="bvLineas">
+          <li><button type="button" data-t="0"><time>0:00</time><span>Hola, somos Laplace. Una cafetería pequeña con una idea simple: que cada pausa valga la pena.</span></button></li>
+          <li><button type="button" data-t="2"><time>0:02</time><span>Molemos el grano por taza y vaporizamos la leche justo antes de servir.</span></button></li>
+          <li><button type="button" data-t="3"><time>0:03</time><span>Aquí cada café se prepara al momento, para ti.</span></button></li>
+          <li><button type="button" data-t="5"><time>0:05</time><span>Puedes pedir desde tu celular y recoger sin fila, o quedarte en la terraza.</span></button></li>
+          <li><button type="button" data-t="7"><time>0:07</time><span>En temporada decoramos el local: ahora mismo, Día de Muertos y Pumpkin Spice.</span></button></li>
+          <li><button type="button" data-t="9"><time>0:09</time><span>Pasa a conocernos. Te esperamos en la carpa blanca de la esquina.</span></button></li>
+        </ol>
+        <div class="bv-trans-pie"><small>Subtítulos disponibles en español e inglés</small><button class="btn btn-s btn-borde" type="button" id="bvTxt"><svg class="ic"><use href="#i-descargar"/></svg>Descargar .txt</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frase -->
+  <section class="frase oscuro" id="frase" aria-label="Nuestra forma de servir" data-nombre="Nuestra forma de servir">
+    <div class="wrap wrap--angosto"><p class="frase-txt" id="fraseTxt">Hecho al momento. Servido con calma. Para llevar o para quedarte.</p></div>
+  </section>
+
+  <!-- Novedades -->
+  <section class="novedades oscuro" id="novedades" aria-labelledby="novTitulo" data-nombre="Novedades">
+    <div class="brillo brillo--morado" aria-hidden="true"></div>
+    <div class="brillo brillo--menta2" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="nov-cabeza">
+        <div>
+          <p class="sobre">Novedades · Otoño 2026</p>
+          <h2 class="t-64" id="novTitulo">Recién salido <em class="acento">de la barra.</em></h2>
+        </div>
+        <div class="nov-ctrl">
+          <p class="contador-grande" aria-hidden="true"><b id="novN">01</b> <span>/ 04</span></p>
+          <button class="btn-circulo btn-borde-claro" type="button" id="novPausa" aria-pressed="false" aria-label="Pausar reproducción automática" data-tip="Pausar"><svg class="ic"><use href="#i-pausa"/></svg></button>
+          <button class="btn-circulo btn-borde-claro" type="button" id="novPrev" aria-label="Novedad anterior" data-tip="Anterior"><svg class="ic"><use href="#i-izq"/></svg></button>
+          <button class="btn-circulo btn-claro" type="button" id="novNext" aria-label="Siguiente novedad" data-tip="Siguiente"><svg class="ic"><use href="#i-der"/></svg></button>
+        </div>
+      </div>
+      <div class="nov-vista" aria-roledescription="carrusel" aria-label="Novedades de la barra">
+        <div class="nov-pista" id="novPista" aria-live="off">
+          <article class="nov-slide nov-ar activa" aria-roledescription="diapositiva" aria-label="1 de 4: El pizarrón cobra vida">
+            <div class="nov-ar-txt">
+              <p class="insignia-vidrio"><span class="punto punto--brilla"></span>Realidad aumentada · Nuevo</p>
+              <h3 class="nov-titulo">El pizarrón <em class="acento">cobra vida.</em></h3>
+              <p class="texto-2">Abre la app Artivive, apunta tu cámara a nuestro pizarrón y mira cómo el menú se anima con música. Gratis, aquí en el local.</p>
+              <ol class="nov-pasos">
+                <li class="hecho"><span>01</span>Descarga Artivive</li>
+                <li><span>02</span>Apunta al pizarrón</li>
+                <li><span>03</span>Sube el volumen</li>
+              </ol>
+              <div class="fila-botones">
+                <button class="btn btn-primario btn-m" type="button" data-artivive>Probar la experiencia <svg class="ic"><use href="#i-flecha"/></svg></button>
+                <a class="btn btn-borde-claro btn-m" href="https://artivive.com/" target="_blank" rel="noopener">Descargar Artivive</a>
+              </div>
+            </div>
+            <div class="nov-ar-foto">
+              <img src="imagenes/novedades/pizarron.jpg" alt="Nuestro pizarrón de colores bajo la carpa blanca, con mesa y sillas plegables" width="480" height="640" loading="lazy" decoding="async">
+              <span class="ar-marco" aria-hidden="true"><i></i><i></i><i></i><i></i><b class="ar-scan"></b></span>
+              <span class="insignia-vidrio ar-apunta" aria-hidden="true"><span class="punto punto--brilla"></span>Apunta aquí</span>
+              <div class="ar-audio" aria-hidden="true">
+                <p><svg class="ic"><use href="#i-sonido"/></svg>Animación + audio</p>
+                <span class="ondas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <small>0:07 / 0:24 · Pumpkin Spice</small>
+              </div>
+            </div>
+          </article>
+          <article class="nov-slide nov-foto" data-tono="oscuro" aria-roledescription="diapositiva" aria-label="2 de 4: Pumpkin Spice está de vuelta">
+            <img class="nov-fondo" src="imagenes/novedades/pumpkin-spice.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+            <div class="nov-foto-txt">
+              <p class="insignia-vidrio"><span class="punto punto--brilla"></span>De temporada · Regresó</p>
+              <h3 class="nov-titulo">Pumpkin Spice <em class="acento">está de vuelta.</em></h3>
+              <p class="texto-2">Calabaza, canela y espresso de la casa. Pídelo frío, caliente o en frappé, como viene en el pizarrón.</p>
+              <div class="opciones" role="radiogroup" aria-label="Elige cómo lo quieres" data-opciones>
+                <button type="button" role="radio" aria-checked="true" data-id="17">Frío</button>
+                <button type="button" role="radio" aria-checked="false" data-id="10">Caliente</button>
+                <button type="button" role="radio" aria-checked="false" data-id="22">Frappé</button>
+              </div>
+              <div class="nov-pie">
+                <p class="desde"><small>Desde</small><b data-desde>$65</b></p>
+                <span class="divisor-v" aria-hidden="true"></span>
+                <button class="btn btn-primario btn-m" type="button" data-pedir-opcion>Pedir ahora <svg class="ic"><use href="#i-flecha"/></svg></button>
+                <a class="btn btn-borde-claro btn-m" href="#/menu/pumpkin-spice">Ver sabores</a>
+              </div>
+            </div>
+          </article>
+          <article class="nov-slide nov-foto" data-tono="claro" aria-roledescription="diapositiva" aria-label="3 de 4: Temporada de matcha">
+            <img class="nov-fondo" src="imagenes/novedades/matcha.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+            <div class="nov-foto-txt">
+              <p class="insignia-vidrio"><span class="punto"></span>Edición limitada</p>
+              <h3 class="nov-titulo">Temporada <em class="acento">de matcha.</em></h3>
+              <p class="texto-2">Matcha batido al momento. Cámbialo a leche de avena sin costo extra hasta el 15 de diciembre.</p>
+              <div class="opciones" role="radiogroup" aria-label="Elige tu matcha" data-opciones>
+                <button type="button" role="radio" aria-checked="true" data-id="13">Matcha frío</button>
+                <button type="button" role="radio" aria-checked="false" data-id="9">Matcha latte</button>
+                <button type="button" role="radio" aria-checked="false" data-id="21">Matcha frappé</button>
+              </div>
+              <div class="nov-pie">
+                <p class="desde"><small>Desde</small><b data-desde>$52</b></p>
+                <span class="divisor-v" aria-hidden="true"></span>
+                <button class="btn btn-oscuro btn-m" type="button" data-pedir-opcion>Pedir ahora <svg class="ic"><use href="#i-flecha"/></svg></button>
+                <a class="btn btn-borde btn-m" href="#/menu/bebidas-frias">Ver bebidas frías</a>
+              </div>
+            </div>
+          </article>
+          <article class="nov-slide nov-foto" data-tono="oscuro" aria-roledescription="diapositiva" aria-label="4 de 4: Jueves de chai">
+            <img class="nov-fondo" src="imagenes/novedades/chai.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+            <div class="nov-foto-txt">
+              <p class="insignia-vidrio"><span class="punto punto--brilla"></span>Jueves · 5 a 7 pm</p>
+              <h3 class="nov-titulo">Jueves <em class="acento">de chai.</em></h3>
+              <p class="texto-2">Chai especiado con leche espumada. Todos los jueves por la tarde, el segundo va por nuestra cuenta.</p>
+              <div class="opciones" role="radiogroup" aria-label="Elige tu chai" data-opciones>
+                <button type="button" role="radio" aria-checked="true" data-id="8">Chai caliente</button>
+                <button type="button" role="radio" aria-checked="false" data-id="14">Chai frío</button>
+                <button type="button" role="radio" aria-checked="false" data-id="8" data-extra="vainilla">Chai vainilla</button>
+              </div>
+              <div class="nov-pie">
+                <p class="desde"><small>Promoción</small><b>2 × 1</b></p>
+                <span class="divisor-v" aria-hidden="true"></span>
+                <button class="btn btn-primario btn-m" type="button" data-chai2x1>Apartar el mío <svg class="ic"><use href="#i-flecha"/></svg></button>
+                <a class="btn btn-borde-claro btn-m" href="#visitanos">Ver horario</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <ol class="nov-indice" id="novIndice">
+        <li><button type="button" data-i="0" aria-current="true"><span class="barra"><i></i></span><span class="num">01</span><b>El pizarrón cobra vida</b><small>Realidad aumentada</small></button></li>
+        <li><button type="button" data-i="1"><span class="barra"><i></i></span><span class="num">02</span><b>Pumpkin Spice regresó</b><small>Frío, caliente o frappé</small></button></li>
+        <li><button type="button" data-i="2"><span class="barra"><i></i></span><span class="num">03</span><b>Temporada de matcha</b><small>Avena sin costo</small></button></li>
+        <li><button type="button" data-i="3"><span class="barra"><i></i></span><span class="num">04</span><b>Jueves de chai</b><small>2 × 1 de 5 a 7 pm</small></button></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Elige tu momento -->
+  <section class="momentos" id="momentos" data-momento="manana" aria-labelledby="momTitulo" data-nombre="Elige tu momento">
+    <div class="mom-atmosfera" aria-hidden="true"></div>
+    <div class="wrap mom-wrap">
+      <div class="mom-izq">
+        <p class="sobre" id="momHoras">Elige tu momento · 07:00 — 12:00</p>
+        <h2 class="mom-titulo" id="momTitulo">Para <em class="acento" id="momAcento">despertar.</em></h2>
+        <div class="mom-tabs" role="tablist" aria-label="Momento del día">
+          <button type="button" role="tab" id="tab-manana" aria-selected="true" aria-controls="momPanel" data-m="manana"><svg class="ic"><use href="#i-sol"/></svg>Mañana</button>
+          <button type="button" role="tab" id="tab-tarde" aria-selected="false" aria-controls="momPanel" data-m="tarde" tabindex="-1"><svg class="ic"><use href="#i-tarde"/></svg>Tarde</button>
+          <button type="button" role="tab" id="tab-noche" aria-selected="false" aria-controls="momPanel" data-m="noche" tabindex="-1"><svg class="ic"><use href="#i-luna"/></svg>Noche</button>
+        </div>
+      </div>
+      <div class="mom-panel" id="momPanel" role="tabpanel" aria-labelledby="tab-manana"></div>
+    </div>
+  </section>
+
+  <!-- Menú -->
+  <section class="menu-gen claro-lavanda" id="menu" aria-labelledby="menuTitulo" data-nombre="Menú">
+    <div class="wrap">
+      <div class="sec-cabeza">
+        <div>
+          <p class="sobre">Menú · <span data-total>24</span> productos</p>
+          <h2 class="t-64" id="menuTitulo">Todo el menú, <em class="acento">de un vistazo.</em></h2>
+          <p class="sec-intro">Empieza por una categoría. Adentro encuentras tamaños, tipo de leche y extras de cada bebida.</p>
+        </div>
+        <button class="buscador" type="button" data-buscar><svg class="ic"><use href="#i-buscar"/></svg><span>Busca una bebida o antojo</span><kbd data-atajo>Ctrl K</kbd></button>
+      </div>
+      <div class="bento">
+        <a class="cat-tarjeta cat-tarjeta--grande" href="#/menu/bebidas-calientes" data-cat="calientes">
+          <img src="imagenes/productos/capuchino.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async">
+          <span class="cat-chips" aria-hidden="true"><span>Americano</span><span>Capuchino</span><span>Chai</span><span>Vainilla</span></span>
+          <span class="cat-abrir" aria-hidden="true"><svg class="ic"><use href="#i-diag"/></svg></span>
+          <span class="cat-info"><small data-meta>08 productos · desde $35</small><b>Bebidas calientes</b><span>Americano, capuchino, chai y café de la casa, preparados al momento.</span></span>
+        </a>
+        <a class="cat-tarjeta" href="#/menu/bebidas-frias" data-cat="frias">
+          <img src="imagenes/novedades/matcha.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async" style="object-position:72% 50%">
+          <span class="cat-abrir" aria-hidden="true"><svg class="ic"><use href="#i-diag"/></svg></span>
+          <span class="cat-info"><small data-meta>06 productos · desde $42</small><b>Bebidas frías</b><span>Matcha, chai y café con hielo.</span></span>
+        </a>
+        <a class="cat-tarjeta" href="#/menu/frappes" data-cat="frappes">
+          <img src="imagenes/productos/frappe.jpg" alt="" width="900" height="1200" loading="lazy" decoding="async" style="object-position:50% 30%">
+          <span class="cat-abrir" aria-hidden="true"><svg class="ic"><use href="#i-diag"/></svg></span>
+          <span class="cat-info"><small data-meta>05 productos · desde $60</small><b>Frappés</b><span>Oreo, caramelo, chocolate y más.</span></span>
+        </a>
+        <a class="cat-tarjeta" href="#/menu/antojos" data-cat="antojos">
+          <img src="imagenes/productos/crepa.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+          <span class="cat-abrir" aria-hidden="true"><svg class="ic"><use href="#i-diag"/></svg></span>
+          <span class="cat-info"><small data-meta>05 productos · desde $30</small><b>Antojos</b><span>Crepas, sándwiches y pan del día.</span></span>
+        </a>
+        <a class="cat-tarjeta" href="#/menu/pumpkin-spice" data-cat="pumpkin">
+          <img src="imagenes/novedades/pumpkin-spice.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async" style="object-position:72% 50%">
+          <span class="insignia-menta"><span class="punto"></span>Nuevo</span>
+          <span class="cat-abrir" aria-hidden="true"><svg class="ic"><use href="#i-diag"/></svg></span>
+          <span class="cat-info"><small data-meta>De temporada · desde $65</small><b>Pumpkin Spice</b><span>Frío, caliente o frappé.</span></span>
+        </a>
+      </div>
+      <div class="info-util">
+        <ol>
+          <li><span class="num-circ">01</span><div><b>Leche de avena</b><small>Sin costo hasta el 15 de dic.</small></div></li>
+          <li><span class="num-circ">02</span><div><b>Sin azúcar</b><small>Pídelo en cualquier bebida</small></div></li>
+          <li><span class="num-circ">03</span><div><b>Listo en ~6 min</b><small>Recoge sin hacer fila</small></div></li>
+        </ol>
+        <a class="btn btn-oscuro btn-m" href="#/menu">Ver menú completo <svg class="ic"><use href="#i-flecha"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lo más pedido -->
+  <section class="top5" id="ranking" aria-labelledby="topTitulo" data-nombre="Lo más pedido">
+    <div class="brillo brillo--menta3" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-cabeza sec-cabeza--centro">
+        <div>
+          <p class="sobre">Lo más pedido · Esta semana <span class="en-vivo"><span class="punto"></span>En vivo</span></p>
+          <h2 class="t-44" id="topTitulo">Lo que todos <em class="acento">están pidiendo.</em></h2>
+        </div>
+        <button class="btn btn-borde-claro btn-s2" type="button" data-ranking>Ver ranking completo <svg class="ic"><use href="#i-flecha"/></svg></button>
+      </div>
+      <ol class="top5-lista" id="top5Lista"></ol>
+    </div>
+  </section>
+
+  <!-- Cómo pedir -->
+  <section class="como claro" id="como-pedir" aria-labelledby="comoTitulo" data-nombre="Cómo pedir">
+    <div class="wrap">
+      <div class="sec-cabeza">
+        <div>
+          <p class="sobre">Cómo pedir</p>
+          <h2 class="t-64" id="comoTitulo">Pide en tres pasos,<br><em class="acento acento--76">recoge sin fila.</em></h2>
+        </div>
+        <p class="dato-clave"><b>6</b><span>min</span><small>De tu pedido a tu taza, en promedio. Sin app ni registro.</small></p>
+      </div>
+      <ol class="pasos">
+        <li class="paso">
+          <div class="paso-linea"><span class="paso-num">1</span><i></i><span class="paso-tiempo">≈ 30 s</span></div>
+          <div class="paso-tarjeta">
+            <div class="demo demo--elige" aria-hidden="true">
+              <div class="demo-prod"><img src="imagenes/productos/capuchino.jpg" alt="" width="52" height="52" loading="lazy"><p><b>Capuchino</b><small>Mediano · 355 ml</small></p><b>$45</b></div>
+              <p class="demo-chips"><span>Chico</span><span class="on">Mediano</span><span>Grande</span></p>
+              <p class="demo-chips"><span>Entera</span><span class="on">Avena</span></p>
+              <p class="demo-btn"><span>Agregar</span><span>$45</span></p>
+            </div>
+            <h3>Elige.</h3>
+            <p>Explora el menú, ajusta tamaño y leche, y agrégalo a tu pedido.</p>
+          </div>
+        </li>
+        <li class="paso">
+          <div class="paso-linea"><span class="paso-num">2</span><i></i><span class="paso-tiempo">≈ 20 s</span></div>
+          <div class="paso-tarjeta">
+            <div class="demo demo--confirma" aria-hidden="true">
+              <small>Tu pedido</small>
+              <p><span>Capuchino × 1</span><span>$45</span></p>
+              <p><span>Pan dulce × 1</span><span>$30</span></p>
+              <p class="demo-total"><b>Total</b><b>$75</b></p>
+              <p class="demo-seg"><span>Para llevar</span><span class="on">En el local</span></p>
+              <p class="demo-campo"><small>Nombre</small><b>Ana</b></p>
+            </div>
+            <h3>Confirma.</h3>
+            <p>Revisa tu pedido, elige para llevar o en el local y escribe tu nombre.</p>
+          </div>
+        </li>
+        <li class="paso">
+          <div class="paso-linea"><span class="paso-num">3</span><i></i><span class="paso-tiempo">≈ 6 min</span></div>
+          <div class="paso-tarjeta">
+            <div class="demo demo--recoge" aria-hidden="true">
+              <p class="demo-cab"><b>Pedido #0214</b><small>08:42</small></p>
+              <p class="demo-paso"><i class="ok"></i>Recibido</p>
+              <p class="demo-paso"><i class="ok"></i>Preparando</p>
+              <p class="demo-paso on"><i class="ok"></i>Listo para recoger</p>
+              <p class="demo-aviso">¡Listo, Ana! Pasa a la barra.</p>
+            </div>
+            <h3>Recoge.</h3>
+            <p>Te avisamos cuando esté listo. Pasa a la barra, sin hacer fila.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="cta-barra">
+        <p><span class="punto"></span>Sin app, sin registro. Solo tu nombre.</p>
+        <div class="fila-botones">
+          <a class="btn btn-borde-claro btn-l" href="#menu">Ver el menú</a>
+          <a class="btn btn-primario btn-l" href="#/menu">Armar mi pedido <svg class="ic"><use href="#i-flecha"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recorrido virtual -->
+  <section class="recorrido oscuro" id="recorrido" aria-labelledby="recTitulo" data-nombre="Recorrido virtual">
+    <div class="brillo brillo--morado2" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-cabeza">
+        <div>
+          <p class="sobre">Recorrido virtual · 360°</p>
+          <h2 class="t-64" id="recTitulo">Pasa, <em class="acento">estás en Laplace.</em></h2>
+        </div>
+        <div class="rec-intro">
+          <p class="texto-2">Recorre la cafetería por dentro antes de venir. Arrastra para mirar alrededor o sigue las paradas.</p>
+          <p class="chip-vidrio chip-vidrio--sm"><svg class="ic"><use href="#i-flechas"/></svg>Arrastra para mirar</p>
+        </div>
+      </div>
+      <div class="visor" id="visor" tabindex="0" role="application" aria-roledescription="recorrido virtual" aria-label="Vista de la cafetería. Arrastra o usa las flechas para mirar; más y menos para acercar.">
+        <div class="visor-lienzo" id="visorLienzo">
+          <img src="imagenes/recorrido/panorama.jpg" fetchpriority="low" alt="Interior de Cafetería Laplace: ventanal con enredadera, barra de madera con papel picado, máquina de espresso, vitrina de pan y altar de Día de Muertos" width="1536" height="864" draggable="false" decoding="async" loading="lazy">
+          <button class="punto-rec" type="button" data-parada="1" style="left:8.6%;top:59.7%" aria-label="Parada 1: el ventanal">1</button>
+          <button class="punto-rec" type="button" data-parada="2" style="left:40.6%;top:62.5%" aria-label="Parada 2: la barra">2</button>
+          <button class="punto-rec" type="button" data-parada="3" style="left:49.6%;top:44.4%" aria-label="Parada 3: preparación">3</button>
+          <button class="punto-rec" type="button" data-parada="4" style="left:82%;top:54.2%" aria-label="Parada 4: la vitrina">4</button>
+          <button class="punto-rec" type="button" data-parada="5" style="left:94.5%;top:48.6%" aria-label="Parada 5: Día de Muertos">5</button>
+        </div>
+        <div class="visor-detalle" id="visorDetalle" aria-hidden="true"><img alt="" id="visorDetalleImg" decoding="async"></div>
+        <div class="visor-vineta" aria-hidden="true"></div>
+        <p class="insignia-vidrio visor-insignia"><span class="punto"></span>Vista 360° · Interior</p>
+        <div class="visor-tarjeta" aria-live="polite">
+          <p class="sobre-sm" id="paradaClave">Vista general · Interior</p>
+          <h3 id="paradaTitulo">Toda la cafetería</h3>
+          <p id="paradaTexto">Toca un número para acercarte a esa zona. Con − vuelves a esta vista.</p>
+        </div>
+        <div class="visor-ctrl" role="group" aria-label="Controles del recorrido">
+          <button type="button" id="visorMas" aria-label="Acercar" data-tip="Acercar" data-kbd="+"><svg class="ic"><use href="#i-mas"/></svg></button>
+          <button type="button" id="visorMenos" aria-label="Alejar" data-tip="Alejar" data-kbd="−"><svg class="ic"><use href="#i-menos"/></svg></button>
+          <button type="button" id="visorGirar" aria-pressed="false" aria-label="Girar 360°" data-tip="Girar 360°"><svg class="ic"><use href="#i-girar"/></svg></button>
+          <button type="button" id="visorPantalla" aria-label="Pantalla completa" data-tip="Pantalla completa"><svg class="ic"><use href="#i-pantalla"/></svg></button>
+        </div>
+      </div>
+      <div class="rec-pie">
+        <div class="paradas" role="group" aria-label="Paradas del recorrido">
+          <button type="button" data-parada="1"><span>01</span>Ventanal</button>
+          <button type="button" data-parada="2"><span>02</span>La barra</button>
+          <button type="button" data-parada="3"><span>03</span>Preparación</button>
+          <button type="button" data-parada="4"><span>04</span>Vitrina</button>
+          <button type="button" data-parada="5"><span>05</span>Día de Muertos</button>
+        </div>
+        <div class="rec-nav">
+          <p class="contador-grande contador-grande--28" aria-live="polite"><b id="paradaN">00</b> <span>/ 05</span></p>
+          <button class="btn-circulo btn-borde-claro" type="button" id="paradaPrev" aria-label="Parada anterior" data-tip="Anterior"><svg class="ic"><use href="#i-izq"/></svg></button>
+          <button class="btn-circulo btn-claro" type="button" id="paradaNext" aria-label="Siguiente parada" data-tip="Siguiente"><svg class="ic"><use href="#i-der"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visítanos -->
+  <section class="visitanos claro" id="visitanos" aria-labelledby="visTitulo" data-nombre="Visítanos">
+    <div class="wrap">
+      <div class="sec-cabeza sec-cabeza--centro">
+        <div>
+          <p class="sobre">Visítanos</p>
+          <h2 class="t-64" id="visTitulo">Ven por un café, <em class="acento">aquí te esperamos.</em></h2>
+        </div>
+        <p class="estado-local" data-estado-local><span class="punto"></span><span><b data-estado-titulo>Abierto ahora</b><small data-estado-detalle>Cierra a las 20:00</small></span></p>
+      </div>
+      <div class="vis-grid">
+        <div class="mapa" id="mapa">
+          <div class="mapa-lienzo" id="mapaLienzo">
+            <svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="800" height="640" fill="#edebf5"/>
+              <g fill="#f6f5fb"><rect x="40" y="40" width="176" height="120" rx="12"/><rect x="240" y="40" width="148" height="120" rx="12"/><rect x="410" y="40" width="170" height="120" rx="12"/><rect x="600" y="40" width="160" height="120" rx="12"/>
+                <rect x="40" y="190" width="130" height="150" rx="12"/><rect x="190" y="190" width="30" height="150" rx="8"/><rect x="240" y="190" width="150" height="150" rx="12"/><rect x="410" y="190" width="120" height="150" rx="12"/>
+                <rect x="40" y="370" width="160" height="200" rx="12"/><rect x="240" y="370" width="160" height="200" rx="12"/></g>
+              <path d="M470 640c40-210 160-330 330-380v380Z" fill="#d6efeb"/>
+              <path d="M420 640C470 440 590 320 800 250" stroke="#fff" stroke-width="22" fill="none" stroke-linecap="round"/>
+              <g stroke="#fff" stroke-width="16"><path d="M0 175h800"/><path d="M0 355h528"/><path d="M225 0v640"/><path d="M398 0v175"/><path d="M590 0v175"/></g>
+              <path d="M0 175h800" stroke="#cfcbe0" stroke-width="1.5" stroke-dasharray="10 12"/>
+              <g fill="#bfe5e0"><circle cx="610" cy="470" r="6"/><circle cx="660" cy="520" r="8"/><circle cx="580" cy="560" r="7"/></g>
+              <path d="M395 262v93H225v285" stroke="#4e3c7b" stroke-width="4" fill="none" stroke-dasharray="0.1 13" stroke-linecap="round"/>
+              <g font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="1.6" fill="#6b6778"><text x="60" y="179">CANELA</text><text x="40" y="359">3ER ANDADOR CANELA</text><text x="600" y="430">GRANJAS MÉXICO</text></g>
+            </svg>
+            <span class="mapa-marca" style="left:49.4%;top:39.1%" aria-hidden="true"><i></i><i></i><b></b></span>
+          </div>
+          <div class="mapa-lugar"><img src="imagenes/logo/laplace-insignia-128.png" alt="" width="40" height="40" loading="lazy"><p><b>Cafetería Laplace</b><small>★ 4.7 en Google · Carpa blanca en la esquina</small></p></div>
+          <div class="mapa-zoom" role="group" aria-label="Acercar mapa">
+            <button type="button" id="mapaMas" aria-label="Acercar mapa" data-tip="Acercar"><svg class="ic"><use href="#i-mas"/></svg></button>
+            <button type="button" id="mapaMenos" aria-label="Alejar mapa" data-tip="Alejar"><svg class="ic"><use href="#i-menos"/></svg></button>
+          </div>
+          <div class="como-llegar">
+            <p class="sobre-sm">Cómo llegar</p>
+            <ul>
+              <li><svg class="ic"><use href="#i-caminar"/></svg><span><b>Esquina</b><small>Canela y 3er Andador Canela</small></span></li>
+              <li><svg class="ic"><use href="#i-parking"/></svg><span><b>Fácil</b><small>estacionarse en la calle</small></span></li>
+            </ul>
+            <div class="fila-botones">
+              <a class="btn btn-primario btn-s2" href="#" data-maps target="_blank" rel="noopener">Abrir en Maps <svg class="ic"><use href="#i-diag"/></svg></a>
+              <button class="btn btn-borde-claro btn-s2" type="button" data-copiar-direccion>Copiar dirección</button>
+            </div>
+          </div>
+        </div>
+        <div class="vis-col">
+          <div class="tarjeta-lav horario">
+            <p class="tarjeta-cab"><b>Horario</b><small data-hoy>Hoy es lunes</small></p>
+            <ul id="horarioLista">
+              <li data-dias="1,2,3,4,5"><span>Lunes a viernes</span><b>7:00 – 20:00</b></li>
+              <li data-dias="6"><span>Sábado</span><b>Cerrado</b></li>
+              <li data-dias="0"><span>Domingo</span><b>Cerrado</b></li>
+            </ul>
+          </div>
+          <div class="tarjeta-lav direccion">
+            <p class="tarjeta-cab"><b>Dirección</b></p>
+            <p class="texto-2" data-direccion>Canela 616, esq. 3er Andador Canela, Granjas México, Iztacalco, 08400 CDMX</p>
+            <p class="chips-blancos"><span>Terraza</span><span>Para llevar</span><span>A domicilio</span><span>★ 4.7 · 41 opiniones</span></p>
+          </div>
+          <figure class="reconoces">
+            <img src="imagenes/novedades/pizarron.jpg" alt="" width="1217" height="1293" loading="lazy" decoding="async">
+            <figcaption><b>Así nos reconoces</b><small>Carpa blanca y pizarrón de colores.</small></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Escríbenos -->
+  <section class="contacto oscuro" id="contacto" aria-labelledby="conTitulo" data-nombre="Escríbenos">
+    <div class="brillo brillo--morado3" aria-hidden="true"></div>
+    <div class="wrap con-grid">
+      <div class="con-izq">
+        <p class="sobre">Escríbenos</p>
+        <h2 class="t-64" id="conTitulo">Hablemos,<br><em class="acento acento--76">sin prisa.</em></h2>
+        <p class="texto-2 con-intro">Dudas, pedidos para tu oficina, eventos o una idea para el menú. Te leemos a todos y respondemos rápido.</p>
+        <p class="promesa"><span class="punto"></span>Respondemos en menos de 24 h</p>
+        <p class="sobre-sm sobre-gris">O contáctanos directo</p>
+        <ul class="canales">
+          <li><a href="#" data-social="whatsapp"><span class="canal-ic"><svg class="ic"><use href="#i-chat"/></svg></span><span><b>WhatsApp</b><small>Lo más rápido para pedidos grandes</small></span><svg class="ic"><use href="#i-diag"/></svg></a></li>
+          <li><a href="#" data-social="instagram"><span class="canal-ic"><svg class="ic"><use href="#i-instagram"/></svg></span><span><b>Instagram</b><small>Novedades y mensajes directos</small></span><svg class="ic"><use href="#i-diag"/></svg></a></li>
+          <li><a href="#visitanos"><span class="canal-ic"><svg class="ic"><use href="#i-pin"/></svg></span><span><b>En el local</b><small>Pregunta en la barra, lunes a viernes</small></span><svg class="ic"><use href="#i-diag"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="formulario" id="formulario">
+        <form id="formContacto" novalidate>
+          <div class="form-cab"><h3>Envíanos un mensaje</h3><small>* Obligatorio</small></div>
+          <fieldset class="temas">
+            <legend>¿Sobre qué es?</legend>
+            <label><input type="radio" name="tema" value="duda" checked><span>Una duda</span></label>
+            <label><input type="radio" name="tema" value="pedido"><span>Pedido grande</span></label>
+            <label><input type="radio" name="tema" value="evento"><span>Evento</span></label>
+            <label><input type="radio" name="tema" value="sugerencia"><span>Sugerencia</span></label>
+          </fieldset>
+          <div class="campos-2">
+            <label class="campo"><span>Nombre *</span><input name="nombre" autocomplete="name" required maxlength="80" placeholder="Tu nombre"></label>
+            <label class="campo"><span>Correo *</span><input name="correo" type="email" autocomplete="email" required maxlength="120" placeholder="tu@correo.com"></label>
+          </div>
+          <div class="campos-extra" id="camposExtra" hidden>
+            <p><span class="punto"></span><span id="extraTxt">Para pedidos grandes necesitamos dos datos más</span></p>
+            <div class="campos-2">
+              <label class="campo campo--blanco"><span>Fecha</span><input name="fecha" type="date"></label>
+              <label class="campo campo--blanco"><span>Personas</span><input name="personas" type="number" min="2" max="300" inputmode="numeric" placeholder="20"></label>
+            </div>
+          </div>
+          <label class="campo campo--area"><span>Mensaje *</span><textarea name="mensaje" rows="4" maxlength="500" required placeholder="Cuéntanos en qué te ayudamos"></textarea><small class="contador-txt" id="msgCuenta" aria-live="polite">0 / 500</small></label>
+          <div class="form-pie">
+            <label class="casilla"><input type="checkbox" name="acepta" required><span class="caja"><svg class="ic"><use href="#i-check"/></svg></span><span>Acepto el <a href="#/privacidad">aviso de privacidad</a></span></label>
+            <button class="btn btn-morado btn-l" type="submit">Enviar mensaje <svg class="ic"><use href="#i-flecha"/></svg></button>
+          </div>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+        </form>
+        <div class="form-enviado" id="formEnviado" hidden tabindex="-1">
+          <span class="check-grande"><svg class="ic"><use href="#i-check"/></svg></span>
+          <h3>¡Mensaje enviado, <em class="acento" id="envNombre">gracias!</em></h3>
+          <p class="texto-2" id="envTexto">Te respondemos en menos de 24 h. Si es urgente, escríbenos por WhatsApp.</p>
+          <p class="folio-mini"><small>Folio</small><b id="envFolio">#M-0000</b></p>
+          <div class="fila-botones"><button class="btn btn-borde btn-m" type="button" id="envOtro">Enviar otro mensaje</button><a class="btn btn-oscuro btn-m" href="#menu">Ver el menú</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="vistaPagina" hidden></div>
+</main>
+
+<!-- Pie de página -->
+<footer class="pie" id="pie">
+  <div class="wrap">
+    <form class="boletin" id="boletin" novalidate>
+      <p class="boletin-txt"><b>Entérate primero</b> <em class="acento">de lo nuevo.</em> <small>Un correo al mes, sin spam.</small></p>
+      <label class="boletin-campo"><span class="sr">Tu correo</span><input type="email" name="correo" placeholder="tu@correo.com" autocomplete="email" required maxlength="120"></label>
+      <button class="btn btn-oscuro btn-l" type="submit">Suscribirme <svg class="ic"><use href="#i-flecha"/></svg></button>
+    </form>
+    <div class="pie-grid">
+      <div class="pie-marca">
+        <a class="pie-logo" href="#inicio" data-ir-inicio><img src="imagenes/logo/laplace-insignia-128.png" alt="" width="52" height="52" loading="lazy"><span class="marca-txt marca-txt--oscura"><b>Laplace</b><small>Cafetería</small></span></a>
+        <p class="texto-2">Café de especialidad, frappés y antojos hechos al momento. Pide en línea y recoge sin fila.</p>
+        <p class="pie-estado" data-estado-local><span class="punto"></span><b data-estado-corto>Abierto ahora · hasta las 20:00</b></p>
+        <p class="redes">
+          <a href="#" data-social="instagram" aria-label="Instagram" data-tip="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a>
+          <a href="#" data-social="facebook" aria-label="Facebook" data-tip="Facebook"><svg class="ic"><use href="#i-facebook"/></svg></a>
+          <a href="#" data-social="tiktok" aria-label="TikTok" data-tip="TikTok"><svg class="ic"><use href="#i-tiktok"/></svg></a>
+          <a href="#" data-social="whatsapp" aria-label="WhatsApp" data-tip="WhatsApp"><svg class="ic"><use href="#i-chat"/></svg></a>
+        </p>
+      </div>
+      <nav class="pie-col" aria-label="Menú"><p class="sobre-sm">Menú</p>
+        <a href="#/menu/bebidas-calientes">Bebidas calientes</a><a href="#/menu/bebidas-frias">Bebidas frías</a><a href="#/menu/frappes">Frappés</a><a href="#/menu/antojos">Antojos</a>
+        <a href="#/menu/pumpkin-spice">Pumpkin Spice <span class="insignia-mini">Nuevo</span></a></nav>
+      <nav class="pie-col" aria-label="Pedir"><p class="sobre-sm">Pedir</p>
+        <a href="#/menu">Armar mi pedido</a><a href="#ranking">Lo más pedido</a><a href="#momentos">Elige tu momento</a><a href="#como-pedir">Cómo pedir</a>
+        <a href="#" data-carrito>Mi pedido <span class="insignia-mini insignia-mini--oscura" data-contador hidden>0</span></a></nav>
+      <nav class="pie-col" aria-label="Laplace"><p class="sobre-sm">Laplace</p>
+        <a href="#novedades">Novedades</a><a href="#bienvenida">Conoce Laplace</a><a href="#recorrido">Recorrido virtual</a><a href="#visitanos">Visítanos</a><a href="#contacto">Escríbenos</a></nav>
+      <nav class="pie-col" aria-label="Ayuda"><p class="sobre-sm">Ayuda</p>
+        <a href="#" data-artivive>El pizarrón en AR <span class="insignia-mini">AR</span></a><a href="#/ayuda">Preguntas frecuentes</a><a href="#/privacidad">Aviso de privacidad</a><a href="#/terminos">Términos de uso</a><a href="#/creditos">Créditos de fotos</a></nav>
+    </div>
+    <div class="pie-legal">
+      <p><b>© 2026 Cafetería Laplace. Hecho con calma en CDMX.</b><small>Precios en pesos mexicanos (MXN), de muestra. Fotos ilustrativas.</small></p>
+      <a class="btn btn-borde btn-s2" href="#inicio" data-ir-inicio>Volver arriba <svg class="ic"><use href="#i-arriba"/></svg></a>
+    </div>
+  </div>
+  <p class="pie-gigante" aria-hidden="true">Laplace</p>
+</footer>
+
+<!-- Mi pedido (cajón lateral) -->
+<dialog class="cajon" id="cajon" aria-labelledby="cajonTitulo">
+  <div class="cajon-cab">
+    <div><p class="sobre-sm" id="cajonSobre">Tu pedido</p><h2 id="cajonTitulo">Mi pedido</h2><p class="cajon-sub" id="cajonSub"></p></div>
+    <button class="btn-circulo btn-circulo--sm btn-borde-claro" type="button" data-cerrar aria-label="Cerrar" data-tip="Cerrar" data-kbd="Esc"><svg class="ic"><use href="#i-cerrar"/></svg></button>
+  </div>
+  <div class="cajon-cuerpo" id="cajonCuerpo"></div>
+  <div class="cajon-pie" id="cajonPie"></div>
+</dialog>
+
+<!-- Búsqueda -->
+<dialog class="modal busqueda" id="busqueda" aria-label="Buscar en el menú">
+  <div class="bus-cab">
+    <svg class="ic"><use href="#i-buscar"/></svg>
+    <input id="busInput" type="search" placeholder="Busca una bebida o antojo" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="busLista" aria-autocomplete="list" aria-label="Buscar en el menú">
+    <small id="busCuenta" aria-live="polite"></small>
+    <button class="kbd-btn" type="button" data-cerrar>Esc</button>
+  </div>
+  <div class="bus-cuerpo" id="busLista" role="listbox" aria-label="Resultados"></div>
+  <p class="bus-pie" aria-hidden="true"><kbd>↑↓</kbd> para moverte <kbd>Enter</kbd> para abrir <kbd>Esc</kbd> para cerrar</p>
+</dialog>
+
+<!-- Ranking completo -->
+<dialog class="modal ranking-modal" id="rankingModal" aria-labelledby="rankTitulo">
+  <div class="rank-cab">
+    <p class="sobre-sm">Lo más pedido · Ranking <span class="en-vivo"><span class="punto"></span>En vivo</span></p>
+    <h2 id="rankTitulo">Los 10 favoritos <em class="acento">de la semana.</em></h2>
+    <div class="segmentado segmentado--oscuro" role="tablist" aria-label="Periodo">
+      <button type="button" role="tab" aria-selected="true" data-periodo="semana">Esta semana</button>
+      <button type="button" role="tab" aria-selected="false" data-periodo="mes" tabindex="-1">Este mes</button>
+      <button type="button" role="tab" aria-selected="false" data-periodo="siempre" tabindex="-1">Desde siempre</button>
+    </div>
+    <button class="btn-circulo btn-circulo--sm btn-borde-claro rank-cerrar" type="button" data-cerrar aria-label="Cerrar" data-tip="Cerrar" data-kbd="Esc"><svg class="ic"><use href="#i-cerrar"/></svg></button>
+  </div>
+  <ol class="rank-lista" id="rankLista"></ol>
+  <div class="rank-pie"><small id="rankAct">Actualizado hace un momento · Se reinicia cada lunes a las 7:00</small><a class="btn-texto" href="#/menu" data-cerrar>Ver menú completo <svg class="ic"><use href="#i-flecha"/></svg></a></div>
+</dialog>
+
+<!-- Artivive -->
+<dialog class="modal artivive" id="artivive" aria-labelledby="artTitulo">
+  <button class="btn-circulo btn-circulo--sm btn-borde-claro modal-cerrar" type="button" data-cerrar aria-label="Cerrar" data-tip="Cerrar" data-kbd="Esc"><svg class="ic"><use href="#i-cerrar"/></svg></button>
+  <img class="art-foto" src="imagenes/novedades/pizarron.jpg" alt="" width="1217" height="1293" loading="lazy">
+  <div class="art-txt">
+    <p class="insignia-vidrio"><span class="punto punto--brilla"></span>Realidad aumentada · Gratis</p>
+    <h2 id="artTitulo" class="t-40">El pizarrón <em class="acento">cobra vida.</em></h2>
+    <ol class="art-pasos">
+      <li><span>01</span><p><b>Descarga Artivive</b><small>Gratis en App Store y Google Play.</small></p></li>
+      <li><span>02</span><p><b>Apunta al pizarrón</b><small>Está en la entrada, junto a la carpa blanca.</small></p></li>
+      <li><span>03</span><p><b>Sube el volumen</b><small>La animación trae música de la casa (0:24).</small></p></li>
+    </ol>
+    <div class="fila-botones">
+      <a class="btn btn-primario btn-m" href="https://artivive.com/" target="_blank" rel="noopener">Descargar Artivive <svg class="ic"><use href="#i-diag"/></svg></a>
+      <button class="btn btn-borde-claro btn-m" type="button" data-cerrar>Entendido</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Accesibilidad -->
+<div class="a11y" id="a11yPanel" popover aria-labelledby="a11yTitulo" role="dialog">
+  <div class="a11y-cab"><div><h2 id="a11yTitulo">Accesibilidad</h2><p>Ajusta la página a tu manera. Lo recordamos en este dispositivo.</p></div>
+    <button class="btn-circulo btn-circulo--sm btn-fantasma" type="button" popovertarget="a11yPanel" popovertargetaction="hide" aria-label="Cerrar" data-tip="Cerrar" data-kbd="Esc"><svg class="ic"><use href="#i-cerrar"/></svg></button></div>
+  <div class="a11y-leer">
+    <button class="a11y-leer-btn" type="button" id="a11yLeer"><span class="circ"><svg class="ic"><use href="#i-play"/></svg></span><span><b>Leer esta página en voz alta</b><small id="a11yLeerSub">Títulos y textos en orden · 4 min</small></span></button>
+    <p class="a11y-et">Velocidad de lectura</p>
+    <div class="segmentado segmentado--blanco" role="radiogroup" aria-label="Velocidad de lectura" data-ajuste="vel">
+      <button type="button" role="radio" data-v="0.75">0.75×</button><button type="button" role="radio" data-v="1">1×</button><button type="button" role="radio" data-v="1.25">1.25×</button><button type="button" role="radio" data-v="1.5">1.5×</button>
+    </div>
+  </div>
+  <p class="a11y-et a11y-et--fila"><span>Tamaño del texto</span><small id="a11yTamTxt">100 %</small></p>
+  <div class="segmentado segmentado--borde" role="radiogroup" aria-label="Tamaño del texto" data-ajuste="tam">
+    <button type="button" role="radio" data-v="100" aria-label="100 %" style="font-size:12px">A</button><button type="button" role="radio" data-v="125" aria-label="125 %" style="font-size:15px">A</button><button type="button" role="radio" data-v="150" aria-label="150 %" style="font-size:18px">A</button><button type="button" role="radio" data-v="200" aria-label="200 %" style="font-size:21px">A</button>
+  </div>
+  <ul class="a11y-switches">
+    <li><label><span><b>Pausar animaciones y videos</b><small>Sin movimiento automático ni destellos</small></span><input type="checkbox" role="switch" data-ajuste="quieto"><span class="interruptor"></span></label></li>
+    <li><label><span><b>Alto contraste</b><small>Colores más marcados para leer mejor</small></span><input type="checkbox" role="switch" data-ajuste="contraste"><span class="interruptor"></span></label></li>
+    <li><label><span><b>Subrayar enlaces</b><small>Distingue los enlaces sin depender del color</small></span><input type="checkbox" role="switch" data-ajuste="subrayar"><span class="interruptor"></span></label></li>
+    <li><label><span><b>Espaciado de lectura</b><small>Más aire entre líneas, palabras y letras</small></span><input type="checkbox" role="switch" data-ajuste="espaciado"><span class="interruptor"></span></label></li>
+  </ul>
+  <div class="a11y-pie"><button class="btn-texto btn-texto--morado" type="button" id="a11yReset">Restablecer</button><button class="btn btn-morado btn-m" type="button" popovertarget="a11yPanel" popovertargetaction="hide">Listo</button></div>
+</div>
+
+<!-- Lector en voz alta -->
+<div class="lector" id="lector" hidden role="region" aria-label="Lector en voz alta">
+  <button class="btn-circulo btn-circulo--sm btn-menta" type="button" id="lectorPausa" aria-label="Pausar lectura"><svg class="ic"><use href="#i-pausa"/></svg></button>
+  <div class="lector-txt"><p class="sobre-sm" id="lectorDonde">Leyendo en voz alta · Inicio</p><p class="lector-frase" id="lectorFrase"></p></div>
+  <div class="lector-avance"><span class="barra"><i id="lectorBarra"></i></span><small id="lectorTiempo">0:00 / 0:00</small></div>
+  <button class="btn-texto lector-vel" type="button" id="lectorVel" aria-label="Cambiar velocidad de lectura">1×</button>
+  <button class="btn-icono btn-icono--sm" type="button" id="lectorDetener" aria-label="Detener lectura" data-tip="Detener"><svg class="ic"><use href="#i-detener"/></svg></button>
+</div>
+
+<div class="avisos" id="avisos" aria-live="polite" aria-atomic="false"></div>
+<div class="tooltip" id="tooltip" role="tooltip" popover="manual"></div>
+
+<!-- Lapi -->
+<div class="lapi" id="lapi">
+  <section class="lapi-panel" id="lapiPanel" aria-labelledby="lapiNombre" hidden>
+    <header class="lapi-cab">
+      <svg class="lapi-av"><use href="#lapi-av"/></svg>
+      <div><h2 id="lapiNombre">Lapi</h2><p><span class="punto"></span>Asistente de Laplace · En línea</p></div>
+      <button class="btn-circulo btn-circulo--sm btn-vidrio" type="button" id="lapiCerrar" aria-label="Cerrar chat" data-tip="Cerrar chat" data-kbd="Esc"><svg class="ic"><use href="#i-cerrar"/></svg></button>
+    </header>
+    <div class="lapi-conv" id="lapiConv" role="log" aria-live="polite" aria-label="Conversación con Lapi" tabindex="0"></div>
+    <form class="lapi-entrada" id="lapiForm" autocomplete="off">
+      <label class="sr" for="lapiInput">Escribe tu mensaje</label>
+      <input id="lapiInput" placeholder="Escribe tu mensaje…" maxlength="300" enterkeyhint="send">
+      <button type="submit" id="lapiEnviar" aria-label="Enviar mensaje" disabled><svg class="ic"><use href="#i-arriba"/></svg></button>
+    </form>
+  </section>
+  <button class="lapi-lanzador" type="button" id="lapiLanzador" aria-expanded="false" aria-controls="lapiPanel">
+    <span class="lapi-av-wrap"><svg class="lapi-av"><use href="#lapi-av"/></svg><span class="en-linea"></span></span>
+    <span class="lapi-lanz-txt"><b id="lapiLanzTit">Pregúntale a Lapi</b><small id="lapiLanzSub">Menú, pedidos y horario</small></span>
+    <span class="lapi-badge" id="lapiBadge" hidden>1</span>
+    <span class="lapi-x" aria-hidden="true"><svg class="ic"><use href="#i-cerrar"/></svg></span>
+  </button>
+</div>
+
+<!-- Páginas (se muestran con #/ayuda, #/privacidad, #/terminos, #/creditos) -->
+<template id="tpl-ayuda">
+  <div class="pag-grid">
+    <aside class="pag-lateral">
+      <p class="sobre-sm">Temas</p>
+      <nav class="lista-cats" aria-label="Temas">
+        <button type="button" class="on" data-tema="todas">Todas <span>08</span></button>
+        <button type="button" data-tema="pedidos">Pedidos <span>03</span></button>
+        <button type="button" data-tema="pagos">Pagos <span>02</span></button>
+        <button type="button" data-tema="local">El local <span>03</span></button>
+      </nav>
+      <div class="ayuda-lapi">
+        <svg class="lapi-av"><use href="#lapi-av"/></svg>
+        <h3>¿No encontraste tu respuesta?</h3>
+        <p>Lapi responde en segundos sobre el menú, horarios y tu pedido.</p>
+        <button class="btn btn-primario btn-m" type="button" data-abrir-lapi>Preguntar a Lapi</button>
+        <a class="btn-texto btn-texto--blanco" href="#contacto">O escríbenos</a>
+      </div>
+    </aside>
+    <div class="pag-principal">
+      <p class="sobre">Ayuda · 08 preguntas</p>
+      <h1 class="t-56">Preguntas frecuentes <em class="acento">sin rodeos.</em></h1>
+      <p class="pag-intro">Lo que más nos preguntan en la barra, en un solo lugar.</p>
+      <label class="buscador buscador--oscuro"><svg class="ic"><use href="#i-buscar"/></svg><span class="sr">Busca una pregunta</span><input type="search" id="faqBuscar" placeholder="Busca una pregunta"></label>
+      <div class="faq" id="faq">
+        <section data-tema="pedidos"><h2 class="sobre-sm">Pedidos</h2>
+          <details open><summary>¿Necesito descargar una app o registrarme?</summary><p>No. Pides desde el navegador y solo te pedimos tu nombre para llamarte en la barra.</p></details>
+          <details><summary>¿Cuánto tarda mi pedido?</summary><p>Unos 6 minutos en promedio desde que lo confirmas. En “Mi pedido” ves cuando pasa a preparación y cuando está listo.</p></details>
+          <details><summary>¿Puedo cambiar o cancelar mi pedido?</summary><p>Sí, mientras no lo empecemos a preparar. Avísanos en la barra con tu folio o escríbele a Lapi.</p></details>
+        </section>
+        <section data-tema="pagos"><h2 class="sobre-sm">Pagos</h2>
+          <details><summary>¿Cómo pago?</summary><p>Pagas al recoger, en efectivo o con tarjeta. No pedimos datos de pago en línea.</p></details>
+          <details><summary>¿Hacen factura?</summary><p>Sí. Pídela en la barra con tu folio el mismo día de tu compra.</p></details>
+        </section>
+        <section data-tema="local"><h2 class="sobre-sm">El local</h2>
+          <details><summary>¿Tienen leche vegetal?</summary><p>Sí, leche de avena, y también deslactosada. La avena no tiene costo extra hasta el 15 de diciembre.</p></details>
+          <details><summary>¿Puedo llevar a mi perro?</summary><p>Sí, tu perro es bienvenido en la terraza.</p></details>
+          <details><summary>¿Puedo apartar la terraza para un evento?</summary><p>Sí. Escríbenos con el tema “Evento”, la fecha y cuántas personas serán, y te respondemos en menos de 24 h.</p></details>
+        </section>
+        <p class="faq-vacio" hidden>No encontramos esa pregunta. Prueba con otra palabra o pregúntale a Lapi.</p>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-privacidad">
+  <div class="pag-grid">
+    <aside class="pag-lateral">
+      <p class="sobre-sm">Legal</p>
+      <nav class="lista-cats" aria-label="Documentos legales"><a href="#/privacidad" class="on">Aviso de privacidad</a><a href="#/terminos">Términos de uso</a><a href="#/creditos">Créditos de fotos</a></nav>
+      <p class="sobre-sm">En esta página</p>
+      <nav class="indice" aria-label="En esta página"><a href="#leg-1">Qué datos pedimos</a><a href="#leg-2">Para qué los usamos</a><a href="#leg-3">Con quién los compartimos</a><a href="#leg-4">Cuánto tiempo los guardamos</a><a href="#leg-5">Tus derechos (ARCO)</a></nav>
+    </aside>
+    <article class="pag-principal legal">
+      <p class="sobre">Legal · Actualizado el 30 de noviembre de 2026</p>
+      <h1 class="t-56">Aviso de privacidad <em class="acento">tus datos.</em></h1>
+      <section id="leg-1"><span>01</span><h2>Qué datos pedimos</h2><p>Para preparar tu pedido solo pedimos tu nombre. Si nos escribes, también tu correo y, si lo das, tu teléfono. No pedimos datos de pago en línea.</p></section>
+      <section id="leg-2"><span>02</span><h2>Para qué los usamos</h2><p>Para llamarte en la barra, avisarte cuando tu pedido esté listo y responder tus mensajes. Si te suscribes, para enviarte novedades (máximo dos correos al mes).</p></section>
+      <section id="leg-3"><span>03</span><h2>Con quién los compartimos</h2><p>Con nadie para fines comerciales. Solo con proveedores que nos ayudan a operar el sitio, bajo acuerdos de confidencialidad.</p></section>
+      <section id="leg-4"><span>04</span><h2>Cuánto tiempo los guardamos</h2><p>Los datos de un pedido se borran a los 30 días. Los mensajes, a los 12 meses. Tu suscripción, hasta que te des de baja.</p></section>
+      <section id="leg-5"><span>05</span><h2>Tus derechos (ARCO)</h2><p>Puedes pedir acceso, corrección, cancelación u oposición escribiendo a privacidad@laplace.mx. Respondemos en un máximo de 20 días hábiles.</p></section>
+    </article>
+  </div>
+</template>
+
+<template id="tpl-terminos">
+  <div class="pag-grid">
+    <aside class="pag-lateral">
+      <p class="sobre-sm">Legal</p>
+      <nav class="lista-cats" aria-label="Documentos legales"><a href="#/privacidad">Aviso de privacidad</a><a href="#/terminos" class="on">Términos de uso</a><a href="#/creditos">Créditos de fotos</a></nav>
+      <p class="sobre-sm">En esta página</p>
+      <nav class="indice" aria-label="En esta página"><a href="#leg-1">El servicio</a><a href="#leg-2">Pedidos y pagos</a><a href="#leg-3">Promociones</a><a href="#leg-4">Alergias</a><a href="#leg-5">Cambios a estos términos</a></nav>
+    </aside>
+    <article class="pag-principal legal">
+      <p class="sobre">Legal · Actualizado el 30 de noviembre de 2026</p>
+      <h1 class="t-56">Términos de uso <em class="acento">claros.</em></h1>
+      <section id="leg-1"><span>01</span><h2>El servicio</h2><p>Laplace permite armar pedidos en línea para recoger en la cafetería. Los precios incluyen IVA y pueden cambiar sin previo aviso.</p></section>
+      <section id="leg-2"><span>02</span><h2>Pedidos y pagos</h2><p>Un pedido queda confirmado al recibir tu folio. Pagas al recoger, en efectivo o con tarjeta. Si no recoges en 60 minutos, el pedido se cancela.</p></section>
+      <section id="leg-3"><span>03</span><h2>Promociones</h2><p>Cada promoción indica su vigencia. No son acumulables salvo que se diga lo contrario.</p></section>
+      <section id="leg-4"><span>04</span><h2>Alergias</h2><p>Nuestros productos pueden contener leche, gluten, soya y frutos secos. Si tienes una alergia, avísanos en la nota del pedido o en la barra.</p></section>
+      <section id="leg-5"><span>05</span><h2>Cambios a estos términos</h2><p>Si cambian, lo publicamos aquí con la fecha de actualización.</p></section>
+    </article>
+  </div>
+</template>
+
+<template id="tpl-creditos">
+  <div class="pag-grid">
+    <aside class="pag-lateral">
+      <p class="sobre-sm">Legal</p>
+      <nav class="lista-cats" aria-label="Documentos legales"><a href="#/privacidad">Aviso de privacidad</a><a href="#/terminos">Términos de uso</a><a href="#/creditos" class="on">Créditos de fotos</a></nav>
+      <p class="sobre-sm">En esta página</p>
+      <nav class="indice" aria-label="En esta página"><a href="#leg-1">Fotografía de producto</a><a href="#leg-2">Recorrido virtual 360°</a><a href="#leg-3">Imágenes de temporada</a><a href="#leg-4">El pizarrón en realidad aumentada</a><a href="#leg-5">Tipografías</a></nav>
+    </aside>
+    <article class="pag-principal legal">
+      <p class="sobre">Legal · Actualizado el 30 de noviembre de 2026</p>
+      <h1 class="t-56">Créditos de fotos <em class="acento">a quien corresponde.</em></h1>
+      <section id="leg-1"><span>01</span><h2>Fotografía de producto</h2><p>Capuchino, americano, frappés, crepas, sándwich y pan dulce: equipo Laplace, en la barra de la cafetería.</p></section>
+      <section id="leg-2"><span>02</span><h2>Recorrido virtual 360°</h2><p>Imágenes recreadas con inteligencia artificial a partir de una foto real del local. Las sustituiremos por fotografías del lugar.</p></section>
+      <section id="leg-3"><span>03</span><h2>Imágenes de temporada</h2><p>Pumpkin Spice, matcha y chai: imágenes con licencia de uso comercial.</p></section>
+      <section id="leg-4"><span>04</span><h2>El pizarrón en realidad aumentada</h2><p>Animación y audio creados para Laplace y publicados con Artivive.</p></section>
+      <section id="leg-5"><span>05</span><h2>Tipografías</h2><p>Inter (SIL Open Font License) y Norican (SIL Open Font License).</p></section>
+    </article>
+  </div>
+</template>
+
+<script type="module" src="app.js?v=20"></script>
+</body>
+</html>

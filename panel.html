@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Norican&display=swap">
+<link rel="icon" href="/imagenes/logo/favicon.png" type="image/png">
+<title>Panel Laplace</title>
+<style>
+:root{--bg:#f4f2f8;--card:#fff;--fg:#1d1d1f;--mut:#6e6e73;--line:#d2d2d7;--acc:#4e3c7b;--acc-h:#5e4a93;--ok:#1f7f7a;--bad:#c0392b;--warn:#9a6700;
+  --f:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,sans-serif;--ease-out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--f);font-size:15px;line-height:1.45;color:var(--fg);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+::selection{background:rgba(91,58,168,.22)}
+[hidden]{display:none!important}
+.w{width:min(1200px,100% - 2.5rem);margin-inline:auto}
+header{position:sticky;top:0;z-index:5;background:rgba(251,251,253,.85);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:inset 0 -1px 0 var(--line)}
+.hd{height:56px;display:flex;align-items:center;gap:1.5rem}
+.hd h1{font-size:19px;font-weight:600;letter-spacing:-.02em;margin-right:auto}
+.tabs{display:flex;gap:2px;padding:3px;border-radius:10px;background:#e3e3e8}
+.tabs button{border:0;background:none;border-radius:8px;padding:.3rem .9rem;font-size:13px;font-weight:500;color:var(--mut);transition:background-color .2s ease,color .2s ease}
+.tabs button[aria-selected=true]{background:#fff;color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tabs b{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:.35rem;padding:0 5px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px}
+.tabs b:empty{display:none}
+.out{border:0;background:none;color:var(--acc);font-size:13px}
+main{padding:2rem 0 4rem}
+.stats{display:flex;flex-wrap:wrap;gap:2.5rem;margin-bottom:1.5rem;align-items:baseline}
+.stats div{display:grid}
+.stats span{font-size:12px;color:var(--mut)}
+.stats strong{font-size:28px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.live{margin-left:auto;font-size:12px;color:var(--mut);display:flex;align-items:center;gap:.4rem}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.live.off i{background:var(--bad)}
+.cols{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start}
+.col h2{font-size:13px;font-weight:600;color:var(--mut);margin:0 0 .6rem .25rem;display:flex;gap:.4rem}
+.col h2 span{font-variant-numeric:tabular-nums}
+.list{display:grid;gap:.6rem}
+.o{background:var(--card);border-radius:14px;padding:1rem 1.1rem;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.o.fresh{animation:flash 1.8s var(--ease-out)}
+@keyframes flash{0%{box-shadow:0 0 0 3px rgba(91,58,168,.5)}100%{box-shadow:0 1px 2px rgba(0,0,0,.05)}}
+.o-h{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+.o-h b{font-size:17px;font-weight:600}
+.o-h small,.o-m{color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
+.o ul{list-style:none;padding:0;margin:.6rem 0;display:grid;gap:.2rem}
+.o li{display:flex;justify-content:space-between;gap:.5rem;font-variant-numeric:tabular-nums}
+.o-t{display:flex;justify-content:space-between;font-weight:600;padding-top:.5rem;box-shadow:inset 0 1px 0 var(--line);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:.1rem .5rem;border-radius:6px;background:#efeaf9;color:var(--acc)}
+.tag.local{background:#e6f5f1;color:var(--ok)}
+.acts{display:flex;gap:.4rem;margin-top:.8rem}
+.b{border:0;border-radius:980px;padding:.4rem .9rem;font-size:13px;font-weight:500;background:var(--acc);color:#fff;transition:background-color .2s ease,transform .16s var(--ease-out)}
+.b:hover{background:var(--acc-h)}.b:active{transform:scale(.97)}
+.b.g{background:#e8e8ed;color:var(--fg)}.b.g:hover{background:#dcdce1}
+.b.r{background:none;color:var(--bad);padding-inline:.5rem}
+.empty{color:var(--mut);font-size:13px;padding:1rem .25rem}
+.msg{background:var(--card);border-radius:14px;padding:1rem 1.2rem;display:grid;gap:.4rem;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.msg.new{box-shadow:inset 3px 0 0 var(--acc),0 1px 2px rgba(0,0,0,.05)}
+.msg p{white-space:pre-wrap}
+.msg a{color:var(--acc)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+.pn{display:flex;align-items:center;gap:.75rem}.pn img{width:40px;height:40px;border-radius:8px;object-fit:cover;background:var(--bg)}
+th,td{text-align:left;padding:.75rem 1rem;box-shadow:inset 0 -1px 0 var(--line)}
+th{font-size:12px;color:var(--mut);font-weight:600}
+td input[type=number]{width:96px;border:0;border-radius:8px;padding:.35rem .6rem;background:var(--bg);font-variant-numeric:tabular-nums}
+td input[type=number]:focus{outline:2px solid var(--acc)}
+.sw{position:relative;display:inline-block;width:42px;height:26px}
+.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sw span{position:absolute;inset:0;border-radius:13px;background:#d2d2d7;transition:background-color .2s ease;pointer-events:none}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s var(--ease-out)}
+.sw input:checked+span{background:var(--ok)}
+.sw input:checked+span::after{transform:translateX(16px)}
+.sw input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.login{min-height:100svh;display:grid;place-items:center;padding:1.5rem}
+.login form{width:min(360px,100%);display:grid;gap:.8rem;text-align:center}
+.login h1{font-size:28px;font-weight:600;letter-spacing:-.02em}
+.login p{color:var(--mut)}
+.login input{border:0;border-radius:12px;padding:.85rem 1rem;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:17px}
+.login input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--acc)}
+.login .b{padding:.75rem;font-size:15px}
+.err{color:var(--bad);font-size:13px;min-height:1.2em}
+.toast{position:fixed;left:50%;bottom:1.5rem;translate:-50% 0;background:rgba(29,29,31,.92);color:#fff;padding:.6rem 1.1rem;border-radius:980px;font-size:13px;transition:opacity .2s ease,translate .3s var(--ease-out)}
+.toast:not(.on){opacity:0;translate:-50% 8px;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.script{font-family:"Norican","Pacifico",cursive;font-weight:400;letter-spacing:0;color:var(--acc);font-size:1.25em;line-height:1}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <form id="lf">
+    <img src="/imagenes/logo/laplace-insignia.png" alt="" width="96" height="96" style="justify-self:center">
+    <h1>Panel <span class="script">Laplace</span></h1>
+    <p>Escribe la clave del personal.</p>
+    <label for="tk" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Clave</label>
+    <input id="tk" type="password" autocomplete="current-password" placeholder="Clave" required>
+    <p class="err" id="lerr" role="alert"></p>
+    <button class="b">Entrar</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header><div class="w hd">
+    <h1>Panel <span class="script">Laplace</span></h1>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-v="pedidos">Pedidos<b id="bp"></b></button>
+      <button role="tab" aria-selected="false" data-v="mensajes">Mensajes<b id="bm"></b></button>
+      <button role="tab" aria-selected="false" data-v="productos">Productos</button>
+    </div>
+    <button class="out" id="out">Salir</button>
+  </div></header>
+
+  <main class="w">
+    <section id="v-pedidos">
+      <div class="stats">
+        <div><span>Pedidos de hoy</span><strong id="sn">0</strong></div>
+        <div><span>Vendido hoy</span><strong id="st">$0.00</strong></div>
+        <p class="live" id="live"><i></i><span>En vivo</span></p>
+      </div>
+      <div class="cols" id="cols"></div>
+    </section>
+    <section id="v-mensajes" hidden><div class="list" id="msgs"></div></section>
+    <section id="v-productos" hidden>
+      <table><thead><tr><th>Producto</th><th>Categoría</th><th>Precio (MXN)</th><th>Disponible</th></tr></thead><tbody id="prods"></tbody></table>
+    </section>
+  </main>
+</div>
+<p class="toast" id="toast" role="status"></p>
+
+<script src="panel.js"></script>
+</body>
+</html>
