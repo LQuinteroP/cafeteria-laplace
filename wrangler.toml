@@ -1,0 +1,10 @@
+# Cloudflare Pages · Cafetería Laplace
+# Publicar:  npm run deploy   ·   Probar en local:  npm run dev
+name = "cafeteria-laplace"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "laplace"
+database_id = "4cf2fb2b-eb9d-49ee-a91e-d95fe70efacc"

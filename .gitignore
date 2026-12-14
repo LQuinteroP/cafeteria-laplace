@@ -5,3 +5,5 @@ laplace.db
 laplace.db-*
 .env
 .env.*
+.dev.vars
+.wrangler/

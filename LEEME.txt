@@ -36,11 +36,14 @@ ARCHIVOS
 
 La base de datos "laplace.db" se crea sola la primera vez que arranca el servidor.
 
-PUBLICADO EN NETLIFY
-En Netlify no corre server.js: la misma API vive en netlify/functions/api.mjs
-y guarda pedidos, mensajes y suscripciones en Netlify Blobs (no en SQLite).
-  netlify.toml        Configuración (compila con scripts/build.mjs y publica dist/)
-  scripts/build.mjs   Copia solo los archivos públicos a dist/
-La clave del panel es la variable de entorno ADMIN_TOKEN del sitio en Netlify
-(Site configuration > Environment variables).
-Para probarlo igual que en Netlify:  npm i -g netlify-cli  y luego  netlify dev
+PUBLICADO EN CLOUDFLARE PAGES (https://cafeteria-laplace.pages.dev)
+En Cloudflare no corre server.js: la misma API vive en functions/api/[[path]].js
+y guarda pedidos, mensajes y suscripciones en Cloudflare D1 (SQLite).
+  wrangler.toml       Configuración (publica dist/ y conecta la base D1 "laplace")
+  scripts/build.mjs   Copia solo los archivos públicos a dist/ y escribe _headers
+  db/schema.sql       Tablas de la base · scripts/seed.mjs genera db/seed.sql con los productos
+La clave del panel es el secreto ADMIN_TOKEN del proyecto en Cloudflare.
+Comandos:
+  npm run deploy         compila y publica
+  npm run db:init        crea tablas y productos en la base en línea (solo la primera vez)
+  npm run dev            prueba en local (antes: npm run db:init:local y un archivo .dev.vars con ADMIN_TOKEN=...)

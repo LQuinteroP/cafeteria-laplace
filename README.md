@@ -2,8 +2,8 @@
 
 Sitio web y sistema de pedidos en línea de **Cafetería Laplace**, una cafetería en Granjas México, CDMX. Permite armar un pedido desde el celular y recogerlo sin hacer fila, ver el menú con precios y disponibilidad en tiempo real, recorrer el local en 360° y platicar con **Lapi**, el asistente del sitio.
 
-**Sitio publicado:** https://cafeteria-laplace.netlify.app
-**Panel del personal:** https://cafeteria-laplace.netlify.app/panel.html (pide clave)
+**Sitio publicado:** https://cafeteria-laplace.pages.dev
+**Panel del personal:** https://cafeteria-laplace.pages.dev/panel.html (pide clave)
 
 ---
 
@@ -44,7 +44,7 @@ Sitio web y sistema de pedidos en línea de **Cafetería Laplace**, una cafeter�
 
 - HTML, CSS y JavaScript sin frameworks.
 - **Local:** servidor Node.js sin dependencias (`server.js`) con base de datos SQLite (`node:sqlite`).
-- **En línea:** Netlify, con la API como función (`netlify/functions/api.mjs`) y los datos en Netlify Blobs.
+- **En línea:** Cloudflare Pages, con la API como función (`functions/api/[[path]].js`) y los datos en Cloudflare D1 (SQLite).
 - Diseño y prototipo en Figma; tipografías Inter y Norican.
 
 ## Cómo correrlo en tu computadora
@@ -62,12 +62,11 @@ ADMIN_TOKEN=tu-clave npm start
 - Sitio: http://localhost:3000
 - Panel del personal: http://localhost:3000/panel.html
 
-Para probarlo igual que en Netlify:
+Para probarlo igual que en Cloudflare (la primera vez, crea la base local con `npm run db:init:local`):
 
 ```bash
 npm install
-npm i -g netlify-cli
-netlify dev
+npm run dev
 ```
 
 ## Estructura
@@ -78,8 +77,9 @@ lapi.js                          Lapi, el asistente
 catalogo.js                      Productos, precios y combos (lo usan página y servidor)
 panel.html, panel.js             Panel del personal
 server.js                        Servidor local con SQLite
-netlify/functions/api.mjs        API para Netlify (Netlify Blobs)
-netlify.toml, scripts/build.mjs  Configuración y compilación para Netlify
+functions/api/[[path]].js        API para Cloudflare Pages (D1)
+wrangler.toml, scripts/build.mjs Configuración y compilación para Cloudflare
+db/schema.sql, scripts/seed.mjs  Esquema y productos iniciales de la base D1
 imagenes/                        Fotos, logotipo y videos
 ```
 
